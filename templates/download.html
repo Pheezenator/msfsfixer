@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSFSFixer - Download</title>
+<style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        color: #334155;
+        line-height: 1.7;
+        overflow-x: hidden;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Main Container */
+    .container {
+        max-width: 500px;
+        margin: 2rem;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.8s ease-out 0.2s forwards;
+    }
+
+    /* Card */
+    .download-card {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s ease;
+    }
+
+    .download-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4);
+        animation: shimmer 2s infinite;
+    }
+
+    .download-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -3px rgba(0, 0, 0, 0.1), 0 8px 12px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Icon */
+    .download-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 2rem auto;
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: white;
+        opacity: 0;
+        transform: scale(0.5);
+        animation: popIn 0.6s ease-out 0.4s forwards;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .download-icon::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+        transform: rotate(45deg);
+        animation: iconShine 3s infinite;
+    }
+
+    /* Typography */
+    h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #1e293b, #475569);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: slideInUp 0.8s ease-out 0.6s forwards;
+        letter-spacing: -0.02em;
+    }
+
+    .description {
+        font-size: 1.1rem;
+        color: #64748b;
+        margin-bottom: 2.5rem;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: slideInUp 0.8s ease-out 0.8s forwards;
+    }
+
+    /* Download Button */
+    .download-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1.25rem 3rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: white;
+        background: linear-gradient(135deg, #059669, #10b981);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.4s ease;
+        box-shadow: 0 8px 20px 0 rgba(5, 150, 105, 0.4);
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+        animation: buttonAppear 0.8s ease-out 1s forwards;
+    }
+
+    .download-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.6s;
+    }
+
+    .download-btn:hover::before {
+        left: 100%;
+    }
+
+    .download-btn:hover {
+        background: linear-gradient(135deg, #047857, #059669);
+        box-shadow: 0 12px 30px 0 rgba(5, 150, 105, 0.5);
+        transform: translateY(-3px) scale(1.02);
+    }
+
+    .download-btn:active {
+        transform: translateY(-1px) scale(0.98);
+    }
+
+    .download-icon-btn {
+        font-size: 1.3rem;
+        transition: transform 0.3s ease;
+    }
+
+    .download-btn:hover .download-icon-btn {
+        transform: translateY(-2px);
+    }
+
+    /* Progress indicator */
+    .progress-steps {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 2.5rem;
+        opacity: 0;
+        animation: fadeIn 0.8s ease-out 1.2s forwards;
+    }
+
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        color: #64748b;
+    }
+
+    .step-number {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.85rem;
+    }
+
+    .step.active .step-number {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: white;
+        animation: pulse 2s infinite;
+    }
+
+    .step-connector {
+        width: 40px;
+        height: 2px;
+        background: #e2e8f0;
+        margin: 0 -0.5rem;
+    }
+
+    /* Floating elements */
+    .floating-element {
+        position: fixed;
+        border-radius: 50%;
+        background: linear-gradient(45deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+        animation: float 8s ease-in-out infinite;
+        z-index: -1;
+    }
+
+    .floating-element:nth-child(1) {
+        top: 15%;
+        left: 10%;
+        width: 60px;
+        height: 60px;
+        animation-delay: 0s;
+    }
+
+    .floating-element:nth-child(2) {
+        top: 60%;
+        right: 15%;
+        width: 80px;
+        height: 80px;
+        animation-delay: -3s;
+    }
+
+    .floating-element:nth-child(3) {
+        bottom: 20%;
+        left: 15%;
+        width: 40px;
+        height: 40px;
+        animation-delay: -6s;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+        from { opacity: 0; transform: scale(0.5); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes buttonAppear {
+        from { opacity: 0; transform: translateY(20px) scale(0.95); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes shimmer {
+        0% { left: -100%; }
+        50%, 100% { left: 100%; }
+    }
+
+    @keyframes iconShine {
+        0% { transform: translateX(-200%) translateY(-200%) rotate(45deg); }
+        50% { transform: translateX(200%) translateY(200%) rotate(45deg); }
+        100% { transform: translateX(-200%) translateY(-200%) rotate(45deg); }
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        33% { transform: translateY(-15px) rotate(120deg); }
+        66% { transform: translateY(-5px) rotate(240deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .container { margin: 1rem; }
+        .download-card { padding: 2.5rem 2rem; }
+        h1 { font-size: 2rem; }
+        .description { font-size: 1rem; margin-bottom: 2rem; }
+        .download-btn { padding: 1rem 2.5rem; font-size: 1.1rem; }
+        .progress-steps { margin-top: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+        .download-card { padding: 2rem 1.5rem; }
+        h1 { font-size: 1.75rem; }
+        .download-btn { padding: 1rem 2rem; font-size: 1rem; }
+        .progress-steps { flex-direction: column; gap: 1.5rem; }
+        .step-connector { display: none; }
+    }
+</style>
+</head>
+<body>
+    <!-- Floating background elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <div class="container">
+        <div class="download-card">
+            <div class="download-icon">
+                📦
+            </div>
+            
+            <h1>Your MSFSFixer is Ready</h1>
+            <p class="description">Click the button below to download your copy and start fixing MSFS issues automatically.</p>
+            
+            <a class="download-btn" href="{{ url_for('download_file', code=code) }}">
+                <span class="download-icon-btn">⬇</span>
+                Download MSFSFixer
+            </a>
+            
+            <div class="progress-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <span>Generate</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step active">
+                    <div class="step-number">2</div>
+                    <span>Download</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <span>Install</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
